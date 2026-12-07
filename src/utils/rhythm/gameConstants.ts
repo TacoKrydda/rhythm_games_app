@@ -1,0 +1,25 @@
+import type { HitStats } from "../../types/rhythm";
+
+export const GAME_CONFIG = {
+  HIT_LINE_Y: 85,
+  PERFECT_WINDOW: 5,
+  GOOD_WINDOW: 12,
+  INITIAL_HEALTH: 100,
+  MISS_PENALTY: 15,
+  PERFECT_HEAL: 3,
+  BASE_POINTS_PERFECT: 100,
+  BASE_POINTS_GOOD: 50,
+  COMBO_STEP_FOR_MULTIPLIER: 10,
+  MULTIPLIER_INCREMENT: 0.5,
+  AUDIO_VOLUME: 0.6,
+  FEEDBACK_DURATION_MS: 450,
+  EFFECT_DURATION_MS: 300,
+  SHAKE_DURATION_MS: 250,
+  LANE_ACTIVE_DURATION_MS: 120,
+} as const;
+
+export const INITIAL_HIT_STATS: HitStats = {
+  perfect: 0,
+  good: 0,
+  miss: 0,
+};
