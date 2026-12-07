@@ -12,13 +12,13 @@ export const PRESET_SONGS: PresetSongMeta[] = [
     id: "preset-1",
     title: "Tove Lo - Blood In Your Eyes (From Grand Theft Auto VI_ The Album)",
     audioUrl:
-      "/songs/Tove Lo - Blood In Your Eyes (From Grand Theft Auto VI_ The Album).mp3",
+      "/rhythm_game_app/songs/Tove Lo - Blood In Your Eyes (From Grand Theft Auto VI_ The Album).mp3",
   },
   {
     id: "preset-2",
     title: "Zara Larsson - Fast Emotion (From Grand Theft Auto VI_ The Album)",
     audioUrl:
-      "/songs/Zara Larsson - Fast Emotion (From Grand Theft Auto VI_ The Album).mp3",
+      "/rhythm_game_app/songs/Zara Larsson - Fast Emotion (From Grand Theft Auto VI_ The Album).mp3",
   },
 ];
 
