@@ -3,6 +3,6 @@ import { defineConfig } from "vite";
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: "/rhythm_game_app/",
+  base: "/rhythm_games_app/",
   plugins: [react()],
 });
