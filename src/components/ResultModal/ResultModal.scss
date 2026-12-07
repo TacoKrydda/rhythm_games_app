@@ -1,0 +1,187 @@
+@use "../../styles/variables" as *;
+
+.result-modal__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(11, 17, 32, 0.85);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.result-modal {
+  width: 100%;
+  max-width: 400px;
+  padding: 2.25rem 1.75rem;
+  background-color: $bg-surface;
+  border-radius: 20px;
+  text-align: center;
+  color: $text-primary;
+  animation: modalPop 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  &--cleared {
+    border: 2px solid $neon-green;
+    box-shadow: 0 0 35px $glow-green;
+
+    .result-modal__title {
+      color: $neon-green;
+      text-shadow: 0 0 15px $glow-green;
+    }
+  }
+
+  &--fail {
+    border: 2px solid $neon-pink;
+    box-shadow: 0 0 35px $glow-pink;
+
+    .result-modal__title {
+      color: $neon-pink;
+      text-shadow: 0 0 15px $glow-pink;
+    }
+  }
+
+  &__title {
+    margin: 0 0 0.4rem;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+
+  &__song {
+    margin: 0 0 1.75rem;
+    color: $text-muted;
+    font-size: 0.95rem;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin: 0 0 0.75rem;
+  }
+
+  &__stat-box {
+    padding: 1rem;
+    background-color: $bg-main;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+
+    dt {
+      font-size: 0.75rem;
+      color: $text-muted;
+      letter-spacing: 1px;
+      margin-bottom: 0.35rem;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: $neon-cyan;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin: 0 0 1.75rem;
+  }
+
+  &__breakdown-item {
+    padding: 0.65rem 0.4rem;
+    background-color: $bg-main;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    dt {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.25rem;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: $text-primary;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &--perfect dt {
+      color: $neon-green;
+    }
+
+    &--good dt {
+      color: $neon-yellow;
+    }
+
+    &--miss dt {
+      color: $neon-pink;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  &__btn {
+    width: 100%;
+    padding: 0.9rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 700;
+    border-radius: 999px;
+    cursor: pointer;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+
+    &:hover {
+      transform: scale(1.03);
+    }
+
+    &--primary {
+      border: none;
+      background-color: $neon-cyan;
+      color: $text-dark;
+      box-shadow: 0 0 16px $glow-cyan;
+    }
+
+    &--secondary {
+      background-color: transparent;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      color: $text-primary;
+
+      &:hover {
+        border-color: $text-primary;
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}

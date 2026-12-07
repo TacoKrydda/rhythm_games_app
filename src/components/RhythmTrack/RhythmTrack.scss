@@ -1,0 +1,204 @@
+@use "../../styles/variables" as *;
+
+.rhythm-track {
+  position: relative;
+  width: 360px;
+  height: 480px;
+  background-color: $bg-track;
+  border: 2px solid $neon-cyan;
+  border-radius: 16px;
+  box-shadow: 0 0 25px $glow-cyan;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  @media (max-width: 640px) {
+    width: 100%;
+    height: auto;
+    flex: 1;
+    min-height: 0;
+  }
+
+  &--shake {
+    border-color: $neon-pink;
+    box-shadow: 0 0 25px $glow-pink;
+    animation: trackShake 0.25s ease-in-out;
+  }
+
+  &__lanes {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  &__lane {
+    position: relative;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+
+    &:last-child {
+      border-right: none;
+    }
+  }
+
+  &__beam {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: laneFlash 0.3s ease-out forwards;
+
+    &--perfect {
+      background: linear-gradient(
+        to top,
+        rgba(16, 185, 129, 0.38),
+        transparent 75%
+      );
+    }
+
+    &--good {
+      background: linear-gradient(
+        to top,
+        rgba(250, 204, 21, 0.28),
+        transparent 65%
+      );
+    }
+  }
+
+  &__note {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.1rem;
+    font-weight: bold;
+    pointer-events: none;
+
+    &--left {
+      color: $neon-pink;
+      text-shadow: 0 0 12px $glow-pink;
+    }
+    &--down {
+      color: $neon-cyan;
+      text-shadow: 0 0 12px $glow-cyan;
+    }
+    &--up {
+      color: $neon-green;
+      text-shadow: 0 0 12px $glow-green;
+    }
+    &--right {
+      color: $neon-purple;
+      text-shadow: 0 0 12px $glow-purple;
+    }
+  }
+
+  &__popup-zone {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    pointer-events: none;
+    text-align: center;
+  }
+
+  &__popup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: popupFloat 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; // Ändra från 0.45s
+
+    &--perfect {
+      color: $neon-green;
+      text-shadow: 0 0 14px $glow-green;
+    }
+
+    &--good {
+      color: $neon-yellow;
+      text-shadow: 0 0 12px rgba(250, 204, 21, 0.5);
+    }
+
+    &--miss {
+      color: $neon-pink;
+      text-shadow: 0 0 14px $glow-pink;
+    }
+  }
+
+  &__popup-title {
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+
+  &__popup-points {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  &__hit-line {
+    position: absolute;
+    top: 85%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 8px $text-primary;
+    pointer-events: none;
+  }
+
+  &__controls {
+    position: absolute;
+    top: 85%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    align-items: center;
+  }
+}
+
+@keyframes laneFlash {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes popupFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(0) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(1);
+  }
+}
+
+@keyframes trackShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+}
