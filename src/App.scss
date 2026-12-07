@@ -1,0 +1,123 @@
+@use "./styles/variables" as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.rhythm-app {
+  min-height: 100vh;
+  background: linear-gradient(
+    180deg,
+    #1b1734 0%,
+    #3d2459 45%,
+    #8f3965 80%,
+    #d9725b 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+
+  &__error {
+    margin: 0;
+    padding: 0.5rem 1rem;
+    background-color: rgba(255, 79, 139, 0.15);
+    border: 1px solid $neon-pink;
+    border-radius: 10px;
+    color: $neon-pink;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  &__cabinet {
+    display: flex;
+    gap: 1.5rem;
+    align-items: stretch;
+
+    @media (max-width: 640px) {
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      gap: 0.75rem;
+    }
+  }
+
+  &__actions {
+    text-align: center;
+  }
+
+  &__btn {
+    padding: 0.85rem 2.2rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: $text-dark;
+    background-color: $neon-cyan;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 0 15px $glow-cyan;
+    transition: transform 0.15s ease;
+
+    &:hover:not(:disabled) {
+      transform: scale(1.05);
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    &--stop {
+      background-color: $neon-pink;
+      color: $text-primary;
+      box-shadow: 0 0 15px $glow-pink;
+    }
+  }
+
+  &__hint {
+    margin-top: 0.75rem;
+    color: $text-muted;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 640px) {
+    height: 100dvh;
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+    justify-content: space-between;
+    gap: 0.45rem;
+    padding: 0.5rem 0.65rem calc(0.5rem + env(safe-area-inset-bottom));
+
+    &__cabinet {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    &__actions {
+      flex-shrink: 0;
+    }
+
+    &__hint {
+      display: none;
+    }
+
+    &__btn {
+      padding: 0.65rem 1.75rem;
+      font-size: 0.95rem;
+    }
+  }
+}
